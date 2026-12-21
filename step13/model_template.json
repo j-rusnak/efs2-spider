@@ -1,0 +1,119 @@
+{
+  "body": {
+    "kg": null,
+    "center_mm": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hip": {
+    "kg": null,
+    "center_mm": [
+      null,
+      null,
+      null
+    ]
+  },
+  "upper": {
+    "kg": null,
+    "center_mm": [
+      null,
+      null,
+      null
+    ]
+  },
+  "lower": {
+    "kg": null,
+    "center_mm": [
+      null,
+      null,
+      null
+    ]
+  },
+  "geometry_mm": {
+    "L0": 48.033,
+    "L1": 71.99,
+    "L2": 123.96,
+    "dz": 20.912,
+    "dy": -2.472
+  },
+  "mounts_mm_deg": {
+    "RF": [
+      90.0,
+      -72.0,
+      0.0,
+      -45.0
+    ],
+    "RM": [
+      0.0,
+      -96.0,
+      0.0,
+      -90.0
+    ],
+    "RR": [
+      -90.0,
+      -72.0,
+      0.0,
+      -135.0
+    ],
+    "LF": [
+      90.0,
+      72.0,
+      0.0,
+      45.0
+    ],
+    "LM": [
+      0.0,
+      96.0,
+      0.0,
+      90.0
+    ],
+    "LR": [
+      -90.0,
+      72.0,
+      0.0,
+      135.0
+    ]
+  },
+  "angles_deg": {
+    "LF": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "RF": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "LM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "RM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "LR": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "RR": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "gravity_m_s2": 9.80665,
+  "usable_torque_Nm": [
+    null,
+    null,
+    null
+  ],
+  "friction_mu": null,
+  "min_margin_mm": null
+}

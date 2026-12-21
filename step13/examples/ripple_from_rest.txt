@@ -1,0 +1,35 @@
+Provisional k [-35,70] and a [-30,100] degrees. Hip bounds unknown.
+Spider Robot  |  Step 9  |  ripple
+Per cruise cycle, integrated body-frame input (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Duty 0.70000000   requested 6 s   planned 6 s   lift 20 mm
+Cruise velocity (body mm/s, mm/s, deg/s) (5.0000, 0.0000, 0.0000)
+Swing 1.8 s   stance 4.2 s   all-six interval 0.2 s per slot
+Swing groups      lift (s)    apex (s)   touch (s) in a cycle
+RF LM             0.00000     0.90000     1.80000
+LF RR             2.00000     2.90000     3.80000
+RM LR             4.00000     4.90000     5.80000
+Start and stop ramps included.
+901 instants over 18 s   final world pose (mm, mm, deg) (60.0000, 0.0000, 0.0000)
+Fixed assumed COM in body (mm) (0, 0)
+Minimum support margin 87.76634 mm at 10 s along LM-RR with LF RF LM RR supporting
+Peak single-foot load share 37.542% on RR at 10 s
+Peak joint speed 33.7982 deg/s on LF a at 9.2825 s
+All legs   min deg   max deg    peak deg/s    peak deg/s^2
+  h        -5.308     5.350       12.283          25.011
+  k        -0.197    16.128       31.241         124.326
+  a       -16.599     3.873       33.798         108.493
+Minimum singular value 47.6953 mm/rad
+No sampled violation of the enabled checks.
+Unknown inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Offline only. No servo commands, dynamic loads, ground sensing, slip or collision check.
+Wrote examples/ripple_from_rest.csv

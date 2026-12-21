@@ -1,0 +1,32 @@
+Provisional travel k [-35,70] deg and a [-30,100] deg. Hip travel unknown.
+Offline single swing | RM | frame W starts aligned with the chassis
+Step in W [mm]      0.000   -30.000     0.000   lift 20 mm
+Body travel [mm, mm, deg]     0.000     0.000     0.000
+Requested 1 s   planned 1 s   401 samples
+Fixed assumed COM in body axes [mm]     0.000     0.000
+Swing samples in fixed mount L [mm], followed by joint angles [deg]
+   u      t(s)       X_L       Y_L       Z_L         h         k         a
+ 0.00   0.0000    120.023    -2.472  -144.872     0.000     0.000     0.000
+ 0.50   0.5000    135.023    -2.472  -124.872     0.000    15.105    -6.995
+ 1.00   1.0000    150.023    -2.472  -144.872     0.000    -2.953    17.004
+Sampled ranges for RM [deg]   peak magnitudes [deg/s, deg/s^2]
+  h    +0.000 at u=0.0000 to   +0.000 at u=0.0000       0.000       0.000
+  k    -2.953 at u=1.0000 to  +15.156 at u=0.4850      59.929     401.925
+  a    -8.429 at u=0.4100 to  +17.004 at u=1.0000      73.765     397.730
+All legs, lowest singular value 43.0564 mm/rad at RM u=1.0000
+Support margin [mm]   before 174.878   worst in swing 156.879   after 174.878
+No sampled violation of the enabled checks.
+Unverified inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Five planted feet in swing. No contact impact, inertial torque, slip or collision prediction.
+Discrete offline checks only. No commands sent.
+Wrote examples/first_swing.csv

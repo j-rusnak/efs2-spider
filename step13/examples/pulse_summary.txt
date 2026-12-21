@@ -1,0 +1,11 @@
+Assumed sensor axes aligned with body axes.
+Gyro startup bias in I (deg/s)  +0.31298 -0.48092 +0.70229
+Time after calibration (s) 5.0000   estimates 501
+Initial roll, pitch, relative yaw (deg)  +0.00000 -0.00000 +0.00000
+Final   roll, pitch, relative yaw (deg)  +0.00000 -0.00000 +0.00000
+First tilt correction in B (deg/s)        +0.00000 +0.00000 -0.00000
+Last  tilt correction in B (deg/s)        +0.00000 +0.00000 -0.00000
+Tilt error (deg)   start 0.00000   peak 0.00000 at 0.000 s   end 0.00000
+Gyro-only updates from acceleration gate 25
+Estimator and indicative correction only. No contact or joint state inferred.
+Heading is relative and can drift. No hardware commanded.

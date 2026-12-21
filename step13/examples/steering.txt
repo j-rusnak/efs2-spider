@@ -1,0 +1,53 @@
+Provisional k [-35,70] and a [-30,100] degrees. Hip travel unknown.
+Step 10  |  ripple  |  body-relative translation  |  offline
+Initial yaw 0 deg   period 6 -> 6 s    velocity multiplier 1.000000
+Smooth route with 7 keyframes. Includes start and stop.
+Final (world X mm, Y mm, heading deg) (51.5211, 10.5358, 1.5000) at 24 s
+Foot travel in W between successive anchors (mm)
+leg   lift s    land s       dX        dY    distance
+RF      0.000    1.800     5.208     0.000      5.208
+LM      0.000    1.800     5.208     0.000      5.208
+LF      2.000    3.800    14.500     0.000     14.500
+RR      2.000    3.800    14.500     0.000     14.500
+RM      4.000    5.800    26.322     0.006     26.322
+LR      4.000    5.800    23.168    -1.446     23.214
+RF      6.000    7.800    35.779     7.654     36.588
+LM      6.000    7.800    20.240     0.179     20.241
+LF      8.000    9.800    17.557    13.951     22.425
+RR      8.000    9.800    42.400   -12.234     44.129
+RM     10.000   11.800    47.847     3.873     48.004
+LR     10.000   11.800    13.290   -14.262     19.495
+RF     12.000   13.800    26.259    19.798     32.886
+LM     12.000   13.800     3.826     7.532      8.448
+LF     14.000   15.800     6.455    10.250     12.113
+RR     14.000   15.800     7.631     9.105     11.880
+RM     16.000   17.800   -12.471     6.780     14.195
+LR     16.000   17.800     7.784    17.914     19.532
+RF     18.000   19.800   -11.632   -12.330     16.951
+LM     18.000   19.800    16.591     2.815     16.828
+LF     20.000   21.800     8.888    -9.095     12.717
+RR     20.000   21.800    -8.888     9.095     12.717
+RM     22.000   23.800    -4.522    -0.114      4.523
+LR     22.000   23.800     3.186     3.744      4.916
+Assumed COM in B (mm) (0, 0)
+Minimum static margin 84.1655 mm at 10 s, edge LM-RR
+Peak static share 37.735% on RR at 10 s
+Peak joint speed 34.1963 deg/s on RR a at 8.5175 s
+Minimum singular value 47.6725 mm/rad
+Joint   min deg    max deg   peak deg/s   peak deg/s^2
+  h      -9.159      8.590       19.885         41.154
+  k      -0.205     16.130       31.281        124.311
+  a     -17.707      3.953       34.196        110.416
+No sampled violation of enabled checks.
+Unknown inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+No sensor correction, dynamic forces, contact detection, slip or collision checks. No servo commands.

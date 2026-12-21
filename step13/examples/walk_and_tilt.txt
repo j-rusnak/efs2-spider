@@ -1,0 +1,31 @@
+Provisional k [-35,70] and a [-30,100] degrees. Hip travel unknown.
+Step 10 | SE(3) | heading drive with posture targets | ripple
+Period 6 -> 6 s, speed factor 1
+Cruise X Y (mm/s), yaw (deg/s)  +5.00000  +0.00000  +1.00000
+Final time (s)                     18.00000
+Final origin W (mm)                +59.56231  +6.26025  +0.00000
+Final roll, pitch and yaw (deg)    +0.00000  -0.00000  +12.00000
+Final joint angles in degrees
+Leg       h          k          a
+LF    +0.00000  +0.00000  -0.00000
+RF    -0.00000  +0.00000  -0.00000
+LM    -0.00000  +0.00000  +0.00000
+RM    -0.00000  +0.00000  +0.00000
+LR    -0.00000  +0.00000  -0.00000
+RR    -0.00000  +0.00000  -0.00000
+Minimum static margin 84.16552 mm at 10 s
+Peak joint speed 36.10715 deg/s on LF a at 9.2825 s
+Assumed fixed COM at body origin
+Enabled sampled checks passed.
+Unspecified inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Flat ground. No dynamics, collision, slip, IMU or hardware checks.

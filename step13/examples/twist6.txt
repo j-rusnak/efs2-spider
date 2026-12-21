@@ -1,0 +1,33 @@
+Provisional k [-35,70] and a [-30,100] degrees. Hip travel unknown.
+Step 10 | SE(3) | held twist | ripple
+Period 6 -> 6 s, speed factor 1
+Cruise angular (deg/s), translation (mm/s), body axes
++0.40000  -0.30000  +1.00000  +4.00000  +1.00000  +0.50000
+Final time (s)                     6.00000
+Final origin W (mm)                +23.59223  +7.17283  +3.51496
+Final roll, pitch and yaw (deg)    +2.30229  -1.92177  +5.96275
+Final joint angles in degrees
+Leg       h          k          a
+LF    -0.55043  -12.53261  +9.43856
+RF    -11.47086  -1.54445  +1.18130
+LM    +2.84251  -9.73926  +6.39844
+RM    +4.43753  +3.83165  -1.92206
+LR    +4.24921  -3.11108  +0.87825
+RR    -0.04918  +6.84289  -3.03032
+Minimum static margin 85.35999 mm at 4 s
+Peak joint speed 36.75410 deg/s on LF a at 3.2825 s
+Assumed fixed COM at body origin
+Enabled sampled checks passed.
+Unspecified inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Flat ground. No dynamics, collision, slip, IMU or hardware checks.
+Wrote examples/twist6.csv

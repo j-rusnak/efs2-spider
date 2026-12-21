@@ -1,0 +1,23 @@
+Assumed sensor axes aligned with body axes.
+Using provisional k [-35,70] and a [-30,100] degrees, hips unknown.
+Gyro startup bias in I (deg/s)  +0.31298 -0.48092 +0.70229
+Time after calibration (s) 5.0000   estimates 501
+Initial roll, pitch, relative yaw (deg)  +0.00000 -0.00000 +0.00000
+Final   roll, pitch, relative yaw (deg)  +0.00000 -0.00000 +0.00000
+First tilt correction in B (deg/s)        +0.00000 +0.00000 -0.00000
+Last  tilt correction in B (deg/s)        +0.00000 +0.00000 -0.00000
+Tilt error (deg)   start 0.00000   peak 0.00000 at 0.000 s   end 0.00000
+Gyro-only updates from acceleration gate 0
+Estimated knee angles (deg)     first       last
+LF                             +0.0000    +0.0000
+RF                             +0.0000    +0.0000
+LM                             +6.3796    +6.3796
+RM                             +0.0000    +0.0000
+LR                             +0.0000    +0.0000
+RR                             +0.0000    +0.0000
+Peak instantaneous joint request 0.0000 deg/s
+Minimum centered static margin 174.878 mm
+Minimum sampled singular value 48.726 mm/rad
+Unknown travel bounds    LF h, LM h, LR h, RF h, RM h, RR h
+Simulated contacts and angular response. No force, servo tracking or collision model.
+Heading is relative and can drift. No hardware commanded.

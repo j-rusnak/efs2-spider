@@ -1,0 +1,8 @@
+Angle preview only. No servo calibration, PWM widths left blank.
+Provisional knee and ankle travel. Hip limits unknown.
+OFFLINE. No devices opened.
+States BENCH
+16.00 s BENCH  k +0.000 a -0.000 deg
+801 frames, 1602 joint requests, 0 swing groups
+Min sigma 48.407 mm/rad, peak sampled speed 3.18 deg/s, peak sampled acceleration 75.80 deg/s^2
+Longest measured processing time 2.198 ms on this host

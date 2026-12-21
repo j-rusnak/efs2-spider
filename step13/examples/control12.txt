@@ -1,0 +1,10 @@
+Angle preview only. No servo calibration, PWM widths left blank.
+Provisional knee and ankle travel. Hip limits unknown.
+Aligned IMU. Lever-arm correction disabled.
+OFFLINE. No devices opened.
+States STAND / WALK / LAND / STAND
+16.00 s STAND  IMU r,p,y +0.00 +0.00 +2.69 deg  support LF RF LM RM LR RR   k_LM +8.38 k_RM -8.16 deg
+801 frames, 14418 joint requests, 4 swing groups
+Min projected support 80.856 mm, max estimated tilt 2.202 deg
+Min sigma 45.435 mm/rad, peak sampled speed 26.47 deg/s, peak sampled acceleration 194.26 deg/s^2
+Longest measured processing time 4.063 ms on this host

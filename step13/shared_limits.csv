@@ -1,0 +1,4 @@
+leg,joint,min_deg,max_deg,margin_deg
+ALL,h,,,
+ALL,k,-35.0,70.0,
+ALL,a,-30.0,100.0,

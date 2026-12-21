@@ -1,0 +1,40 @@
+Provisional k [-35,70] and a [-30,100] degrees. Hip travel unknown.
+Step 10  |  ripple  |  body-relative translation  |  offline
+Initial yaw 0 deg   period 6 -> 6 s    velocity multiplier 1.000000
+Requested cruise (mm/s, mm/s, deg/s) (5.0000, 0.0000, 1.0000)
+Planned cruise   (mm/s, mm/s, deg/s) (5.0000, 0.0000, 1.0000)
+Equivalent cruise in B at initial heading (5.0000, 0.0000, 1.0000)
+Turn center in B (-0.0000, 286.4789) mm    radius 286.4789 mm
+Steady command window. The robot is already moving at t=0.
+Final (world X mm, Y mm, heading deg) (29.9452, 1.5694, 6.0000) at 6 s
+Foot travel in W between successive anchors (mm)
+leg   lift s    land s       dX        dY    distance
+RF      0.000    1.800    46.299    18.850     49.989
+LM      0.000    1.800     7.370     0.375      7.379
+LF      2.000    3.800    12.797    19.159     23.039
+RR      2.000    3.800    47.099   -16.125     49.783
+RM      4.000    5.800    52.428     4.235     52.598
+LR      4.000    5.800    14.882   -16.912     22.527
+Assumed COM in B (mm) (0, 0)
+Minimum static margin 84.1655 mm at 4 s, edge LM-RR
+Peak static share 37.735% on RR at 4 s
+Peak joint speed 34.7014 deg/s on RR a at 2.5175 s
+Minimum singular value 47.6725 mm/rad
+Joint   min deg    max deg   peak deg/s   peak deg/s^2
+  h      -9.279      9.296       22.101         44.322
+  k      -0.207     16.115       31.337        124.537
+  a     -15.404      3.952       34.701        112.506
+No sampled violation of enabled checks.
+Unknown inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+No sensor correction, dynamic forces, contact detection, slip or collision checks. No servo commands.
+Wrote examples/left_turn.csv

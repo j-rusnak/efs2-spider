@@ -1,0 +1,104 @@
+Provisional k [-35,70] and a [-30,100] degrees. Hip bounds unknown.
+Spider Robot  |  Step 9  |  wave
+Per cruise cycle, integrated body-frame input (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Duty 0.85000000   requested 6 s   planned 6 s   lift 20 mm
+Cruise velocity (body mm/s, mm/s, deg/s) (5.0000, 0.0000, 0.0000)
+Swing 0.9 s   stance 5.1 s   all-six interval 0.1 s per slot
+Swing groups      lift (s)    apex (s)   touch (s) in a cycle
+RF                0.00000     0.45000     0.90000
+LF                1.00000     1.45000     1.90000
+RM                2.00000     2.45000     2.90000
+LR                3.00000     3.45000     3.90000
+RR                4.00000     4.45000     4.90000
+LM                5.00000     5.45000     5.90000
+Periodic steady gait. The first sample is already in motion.
+601 instants over 6 s   final world pose (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Fixed assumed COM in body (mm) (0, 0)
+Minimum support margin 82.93544 mm at 0.9 s along RM-LF with LF LM RM LR RR supporting
+Peak single-foot load share 29.640% on RM at 4 s
+Peak joint speed 69.6524 deg/s on RR a at 4.25875 s
+All legs   min deg   max deg    peak deg/s    peak deg/s^2
+  h        -6.163     6.177       27.449         101.682
+  k        -0.291    16.103       62.753         499.224
+  a       -15.255     4.716       69.652         435.511
+Minimum singular value 47.4489 mm/rad
+No sampled violation of the enabled checks.
+Unknown inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Offline only. No servo commands, dynamic loads, ground sensing, slip or collision check.
+
+Spider Robot  |  Step 9  |  ripple
+Per cruise cycle, integrated body-frame input (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Duty 0.70000000   requested 6 s   planned 6 s   lift 20 mm
+Cruise velocity (body mm/s, mm/s, deg/s) (5.0000, 0.0000, 0.0000)
+Swing 1.8 s   stance 4.2 s   all-six interval 0.2 s per slot
+Swing groups      lift (s)    apex (s)   touch (s) in a cycle
+RF LM             0.00000     0.90000     1.80000
+LF RR             2.00000     2.90000     3.80000
+RM LR             4.00000     4.90000     5.80000
+Periodic steady gait. The first sample is already in motion.
+301 instants over 6 s   final world pose (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Fixed assumed COM in body (mm) (0, 0)
+Minimum support margin 87.76634 mm at 1.8 s along RM-LF with LF RM LR RR supporting
+Peak single-foot load share 37.542% on RR at 4 s
+Peak joint speed 33.7982 deg/s on RR a at 2.5175 s
+All legs   min deg   max deg    peak deg/s    peak deg/s^2
+  h        -5.304     5.315       12.531          25.423
+  k        -0.197    16.103       31.241         124.326
+  a       -15.181     3.873       33.798         108.493
+Minimum singular value 47.6953 mm/rad
+No sampled violation of the enabled checks.
+Unknown inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Offline only. No servo commands, dynamic loads, ground sensing, slip or collision check.
+
+Spider Robot  |  Step 9  |  tripod
+Per cruise cycle, integrated body-frame input (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Duty 0.55000000   requested 6 s   planned 6 s   lift 20 mm
+Cruise velocity (body mm/s, mm/s, deg/s) (5.0000, 0.0000, 0.0000)
+Swing 2.7 s   stance 3.3 s   all-six interval 0.3 s per slot
+Swing groups      lift (s)    apex (s)   touch (s) in a cycle
+RF LM RR          0.00000     1.35000     2.70000
+LF RM LR          3.00000     4.35000     5.70000
+Periodic steady gait. The first sample is already in motion.
+201 instants over 6 s   final world pose (mm, mm, deg) (30.0000, 0.0000, 0.0000)
+Fixed assumed COM in body (mm) (0, 0)
+Minimum support margin 85.57447 mm at 3 s along LM-RR with RF LM RR supporting
+Peak single-foot load share 42.086% on RM at 6 s
+Peak joint speed 21.8641 deg/s on LF a at 4.92375 s
+All legs   min deg   max deg    peak deg/s    peak deg/s^2
+  h        -4.512     4.519        7.558          11.304
+  k        -0.122    16.103       20.746          55.062
+  a       -15.109     3.070       21.864          48.020
+Minimum singular value 47.9231 mm/rad
+No sampled violation of the enabled checks.
+Unknown inputs
+  absolute forces need total mass
+  acceleration caps for h, k, a
+  ankle singularity margin
+  leg gravity and net holding torques need a mass model
+  minimum positive support margin
+  outward margin
+  singular-value margin
+  speed caps for h, k, a
+  travel limits for h
+  usable torque for h, k, a
+Offline only. No servo commands, dynamic loads, ground sensing, slip or collision check.

@@ -1,0 +1,3 @@
+leg,joint,address,channel,prescale,min_deg,tick_min_angle,tick_zero,max_deg,tick_max_angle,max_deg_s,max_deg_s2
+RM,k,,,,,,,,,,
+RM,a,,,,,,,,,,

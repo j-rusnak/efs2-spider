@@ -1,0 +1,13 @@
+joint,tick,role,angle_deg,xA,zA,xEE,zEE
+k,,anchor,,,,,
+k,,check,,,,,
+k,,zero,,,,,
+k,,check,,,,,
+k,,anchor,,,,,
+k,,zero,,,,,
+a,,anchor,,,,,
+a,,check,,,,,
+a,,zero,,,,,
+a,,check,,,,,
+a,,anchor,,,,,
+a,,zero,,,,,

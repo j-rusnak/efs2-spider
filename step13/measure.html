@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side view · Spider Robot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#172d34;font:16px/1.45 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 18px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.8px}h2{font-size:18px}.kicker{font-size:12px;color:#196457;letter-spacing:1.6px;font-weight:750}p{margin:6px 0 12px}small,.small{font-size:14px;color:#465e62}button,.file{border:1px solid #bdccca;border-radius:8px;background:white;color:#16393b;font:600 14px system-ui;padding:10px 14px;cursor:pointer}button:hover,.file:hover{background:#e7f3ef}button:disabled{opacity:.5;cursor:default}.primary,.file{background:#095e52;color:white;border-color:#095e52}.primary:hover,.file:hover{background:#104a43}article,aside,section{background:white;border:1px solid #d5dedd;border-radius:14px;padding:18px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stage{border-radius:8px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#102f39;overflow:hidden;min-height:255px;max-height:70vh}
+canvas{display:block;max-width:100%;max-height:68vh;cursor:crosshair;touch-action:manipulation}
+label{display:block;font-size:14px;font-weight:600}input,select{width:100%;padding:9px;border:1px solid #afc1c0;border-radius:7px;font:inherit;background:#fff;color:#162e32;margin:4px 0 10px}
+.value{font-size:26px;letter-spacing:-.5px;line-height:1.45;display:block;color:#095e52;font-weight:650;font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}hr{border:0;border-top:1px solid #d5dedd;margin:16px 0}section{margin-top:16px}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;white-space:nowrap;padding:8px;border-bottom:1px solid #e2e9e8}tbody{font-variant-numeric:tabular-nums}#warning{color:#943a16}.file{display:inline-block}.file:focus-within{outline:2px solid #dca24c}#photo{width:1px;height:1px;position:absolute;opacity:0}#step{font-weight:650;color:#095e52}button:focus-visible{outline:3px solid #a46c14}
+@media(max-width:790px){main{padding:12px}.grid{grid-template-columns:1fr}article,aside,section{padding:14px}.stage{min-height:170px}.value{font-size:23px}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">SPIDER ROBOT &nbsp; / &nbsp; STEP 13</div><h1>Measure the test leg</h1></div>
+<label class="file">Open side photo<input id="photo" type="file" accept="image/*"></label></header>
+<div class="grid"><article>
+<div class="bar"><h2 id="step">Set up a side view</h2><div><button id="undo" disabled>Undo</button> <button id="clear" disabled>Reset points</button></div></div>
+<div class="stage"><canvas width="960" height="540" aria-label="Side photo. Mark the knee, outward reference, ankle and tip."></canvas></div>
+<p id="guide">The sketch shows the four points in order. Photograph the leg square-on. Put a ruler through K, parallel to the chassis x axis in the leg plane.</p>
+<div class="row"><label>Outward from K goes<select id="direction"><option value="-1">Left, as on the board</option><option value="1">Right</option></select></label>
+<label>Distance K to X in mm<input id="scale" type="number" min="0" step="any" placeholder="Optional for angles"></label></div>
+<p class="small">X is a fixed reference mark outward from K at the same height. Keep X independent of the moving links. Use a separate measured distance for position checks. The image stays on this device.</p>
+</article>
+<aside><h2>Whiteboard angles</h2>
+<div class="row"><p class="small">Knee k<span class="value" id="k">—</span></p><p class="small">Ankle a<span class="value" id="a">—</span></p></div>
+<div id="coords" class="small">Add a scale to get tip coordinates relative to K.</div><p id="warning" class="small" role="status"></p>
+<hr><h2>Record a reading</h2>
+<p class="small">Choose the joint being calibrated. Keep the other servo at its fixed setting.</p>
+<div class="row"><label>Joint<select id="joint"><option value="k">Knee</option><option value="a">Ankle</option></select></label>
+<label>Role<select id="role"><option>anchor</option><option>zero</option><option>check</option></select></label></div>
+<label>Programmed width in ticks<input type="number" id="ticks" min="1" max="4095" step="1" placeholder="Enter reading"></label>
+<button class="primary" id="add" disabled>Save reading</button>
+</aside></div>
+<section><div class="bar"><h2 id="count">No readings yet</h2><button id="download" disabled>Download observations CSV</button></div>
+<p class="small">Two anchors bracket zero. Verify zero separately. Test an interior tick on each side and repeat zero from the other direction. Download before closing this tab.</p>
+<div class="table"><table><thead><tr><th>Joint</th><th>Ticks</th><th>Role</th><th>Angle</th><th>Photo</th><th></th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),c=document.querySelector('canvas'),g=c.getContext('2d');
+let img=null, P=[], result=null, rows=[], name='', used=false;
+const prompts=['1 · Select the knee center K','2 · Select the outward reference X','3 · Select the ankle center A','4 · Select the foot tip EE','Check the four markers'];
+function marker(x,y,t,s){
+ g.strokeStyle='#132930';g.lineWidth=2*s;g.fillStyle='#ffcf66';g.beginPath();g.arc(x,y,5*s,0,Math.PI*2);g.fill();g.stroke();
+ g.font='bold '+Math.round(16*s)+'px system-ui';const tx=Math.min(x+8*s,c.width-60*s),ty=y<30*s?y+25*s:y-11*s;g.strokeStyle='#0b2c34';g.lineWidth=4*s;g.strokeText(t,tx,ty);g.fillStyle='#fff';g.fillText(t,tx,ty)
+}
+function line(p,q,dash,s){
+ g.strokeStyle=dash?'#8ae8d8':'#f6c862';g.lineWidth=s*(dash?2:3);g.setLineDash(dash?[7*s,6*s]:[]);g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();g.setLineDash([])
+}
+function redraw(){
+ $('undo').disabled=$('clear').disabled=!P.length;result=null;
+ $('k').textContent=$('a').textContent='—';$('warning').textContent='';
+ $('coords').textContent='Add a scale to get tip coordinates relative to K.';
+ if(!img){
+ g.fillStyle='#102f39';g.fillRect(0,0,960,540);
+ const pts=[[770,226],[202,226],[476,143],[305,429]];
+ line(pts[0],pts[1],true,1.8);line(pts[0],pts[2],false,2.3);line(pts[2],pts[3],false,2.3);
+ pts.forEach(([x,y],i)=>marker(x,y,['1  K','2  X','3  A','4  EE'][i],1.9));
+ g.fillStyle='#b1d4d4';g.font='24px system-ui';g.fillText('Example   /   +x left     +z up',38,54);return}
+ $('step').textContent=prompts[P.length];
+ $('guide').textContent='Click the joint axes at their centers. Mark the same physical tip every time. Undo a misplaced marker before recording.';
+ g.drawImage(img,0,0,c.width,c.height);
+ const s=c.width/Math.max(1,c.getBoundingClientRect().width);
+ if(P[1])line(P[0],P[1],true,s);if(P[2])line(P[0],P[2],false,s);if(P[3])line(P[2],P[3],false,s);
+ P.forEach(([x,y],i)=>marker(x,y,['K','X','A','EE'][i],s));
+ if(P.length===4){
+ const [K,X,A,F]=P,dx=X[0]-K[0],dy=X[1]-K[1],L=Math.hypot(dx,dy),dir=+$('direction').value;
+ const basis=p=>{let x=p[0]-K[0],y=p[1]-K[1];return [(dx*x+dy*y)/L,dir*(dy*x-dx*y)/L]};
+ const [x,z]=basis(A),[u,v]=basis(F),l1=Math.hypot(x,z),l2=Math.hypot(u-x,v-z);
+ if(!(L>5&&l1>5&&l2>5&&dir*dx>0)){ $('warning').textContent='Check the outward side and point spacing.' }
+ else {
+ let k=Math.atan2(z,x), a=Math.atan2(u-x,z-v)-k;
+ result={k:k*180/Math.PI,a:Math.atan2(Math.sin(a),Math.cos(a))*180/Math.PI};
+ for(let j of ['k','a'])$(j).textContent=result[j].toFixed(2)+'°';
+ const mm=+$('scale').value/L;
+ if(mm>0){
+ $('coords').textContent='Tip ('+(u*mm).toFixed(2)+', '+(v*mm).toFixed(2)+') mm from K. Projected KA '+(mm*l1).toFixed(2)+' mm, A to EE '+(mm*l2).toFixed(2)+' mm.';
+ if(Math.max(Math.abs(l1*mm/71.99-1),Math.abs(l2*mm/123.96-1))>.1){$('warning').textContent='Check scale, camera angle or link lengths against the model.';result=null}
+ }
+ }}
+ $('add').disabled=!result||used;
+}
+$('photo').onchange=()=>{let f=$('photo').files[0];if(!f)return;
+ let tmp=new Image(),url=URL.createObjectURL(f);
+ tmp.onload=()=>{URL.revokeObjectURL(url);P=[];used=false;name=f.name;img=tmp;let d=Math.min(1,3000/Math.max(tmp.width,tmp.height));c.width=Math.round(tmp.width*d);c.height=Math.round(tmp.height*d);redraw()};
+ tmp.onerror=()=>{URL.revokeObjectURL(url);alert('Try a PNG or JPEG photo.')};tmp.src=url;$('photo').value=''};
+c.onclick=e=>{if(!img||P.length>=4)return;const b=c.getBoundingClientRect();P.push([(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]);redraw()};
+$('undo').onclick=()=>{P.pop();used=false;redraw()};$('clear').onclick=()=>{P=[];used=false;redraw()};
+$('scale').oninput=$('direction').onchange=redraw;
+function update(){
+ $('body').textContent='';$('count').textContent=rows.length+' reading'+(rows.length===1?'':'s');$('download').disabled=!rows.length;
+ rows.forEach((r,i)=>{let line=$('body').insertRow();for(let item of r)line.insertCell().textContent=item;
+ let del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{rows.splice(i,1);used=false;update();redraw()};line.insertCell().appendChild(del)})
+}
+$('add').onclick=()=>{const n=+$('ticks').value,j=$('joint').value;if(!result||used)return;
+ if(!Number.isInteger(n)||n<=0||n>=4096){$('warning').textContent='Use the observed whole tick width.';return}
+ rows.push([j,n,$('role').value,result[j].toFixed(6),name]);used=true;$('ticks').value='';update();redraw()};
+$('download').onclick=()=>{let text=['joint,tick,role,angle_deg,xA,zA,xEE,zEE',...rows.map(r=>r.slice(0,4).join(',')+',,,,')].join('\n')+'\n';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+window.onresize=redraw;redraw();
+</script></body></html>
